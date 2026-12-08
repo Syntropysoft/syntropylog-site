@@ -6,7 +6,7 @@
  * `null` = todavía no cargado: los botones de WhatsApp no se renderizan, en vez
  * de publicar un link roto.
  */
-export const WHATSAPP_NUMBER: string | null = null;
+export const WHATSAPP_NUMBER: string | null = '5491144378352';
 
 const WHATSAPP_FORMAT = /^\d{8,15}$/;
 

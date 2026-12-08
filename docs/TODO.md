@@ -79,9 +79,6 @@ algo desmontado.
       de estado entre visitantes, y abuso del botón "Place order".
 
 ### Estudio (home de webs para comercios)
-- [ ] **Cargar el número de WhatsApp en `src/config/contact.ts`.** Bloquea el merge: sin número, la
-      home no tiene botón de contacto (los botones no se renderizan para no publicar un link roto),
-      y un sitio que vende sin forma de escribir no vende.
 - [ ] **Publicar las demos.** `src/config/demos.ts` está vacío hasta que el kit (comercios ficticios)
       esté en internet; con la lista vacía, la sección "Demos" y su botón no aparecen.
 - [ ] **El spinner de 2,5 s (`LoadingProvider`).** Cada visita espera 2,5 s mirando "Loading
@@ -114,6 +111,8 @@ algo desmontado.
       servido; paridad de claves en/es comparada por script en `common`, `estudio` y `syntropylog`;
       variante con WhatsApp y demos cargados (con valores de prueba, sin commitear) que muestra los
       botones y oculta las demos sin texto; 375 px sin scroll horizontal.
+- [x] **Número de WhatsApp cargado** — 2026-12-08. Celular argentino, con el 9 que exige wa.me.
+      Verificado en el HTML servido de `/es` y `/en`.
 
 - [x] **Parte 1: el sitio dice una sola cosa** — 2026-08-23. Posicionamiento de observabilidad
       multi-lenguaje con lo único publicado y verificable. Salen el ecosistema de cuatro productos,
