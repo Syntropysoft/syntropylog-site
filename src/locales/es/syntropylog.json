@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "title": "SyntropySoft — el mismo contrato de observabilidad en Node.js, Python y .NET",
+    "description": "Una especificación de logging y correlación, implementada de forma idiomática en Node.js, Python y .NET — con masking declarativo de PII y un camino de logging que nunca tira."
+  },
   "hero": {
     "title_lead": "El mismo contrato de observabilidad en ",
     "title_highlight": "Node.js, Python y .NET",

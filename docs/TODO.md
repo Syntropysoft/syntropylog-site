@@ -31,8 +31,6 @@ algo desmontado.
 
 ### SEO / indexabilidad
 - [ ] **Twitter card.** Falta; Open Graph ya está.
-- [ ] **`robots.ts` y `sitemap.ts`.** No existen. Desde el arreglo del catch-all esas URLs dan 404
-      correcto, que es mejor que devolver la home — pero siguen faltando.
 
 ### Calidad
 - [ ] **No hay tests.** Ni runner ni un solo archivo. El gate es `pnpm lint` + `pnpm build`.
@@ -80,6 +78,18 @@ algo desmontado.
       Vercel; Railway es el camino probado. Riesgos sin resolver: costo con Kafka permanente, reset
       de estado entre visitantes, y abuso del botón "Place order".
 
+### Estudio (home de webs para comercios)
+- [ ] **Cargar el número de WhatsApp en `src/config/contact.ts`.** Bloquea el merge: sin número, la
+      home no tiene botón de contacto (los botones no se renderizan para no publicar un link roto),
+      y un sitio que vende sin forma de escribir no vende.
+- [ ] **Publicar las demos.** `src/config/demos.ts` está vacío hasta que el kit (comercios ficticios)
+      esté en internet; con la lista vacía, la sección "Demos" y su botón no aparecen.
+- [ ] **El spinner de 2,5 s (`LoadingProvider`).** Cada visita espera 2,5 s mirando "Loading
+      SyntropySoft..." aunque la página ya cargó. Para dueños de comercio que llegan desde el celular,
+      es tiempo que se pierde antes de ver la oferta. Decidir si se saca.
+- [ ] **`<html lang>` en `/es`** (bug de arriba) pesa más ahora: el público principal de la home es
+      hispanohablante.
+
 ### Contenido
 - [ ] **El sitio no tiene ningún canal de contacto.** El footer mostraba el mail personal del
       maintainer como literal en el JSX; se quitó al pasar el footer a servidor, y quedó solo
@@ -93,6 +103,17 @@ algo desmontado.
 ---
 
 ## Hecho
+
+- [x] **La home pasa a ser el estudio** — 2026-12-08. `/[locale]` vende webs para comercios armadas
+      desde su Instagram (cómo funciona, qué incluye, demos, preguntas, contacto por WhatsApp) y
+      presenta la línea de librerías. Sin precio público: se pasa por mensaje. La landing de
+      SyntropyLog se mudó intacta a `/[locale]/syntropylog`, con su metadata y canonical propios.
+      Contacto y demos salen de `src/config/`, no del JSX. Entran `sitemap.xml` y `robots.txt`.
+      Verificado contra `pnpm build && pnpm start`: status de `/`, `/es`, `/en`, `/es/syntropylog`,
+      `/en/syntropylog` (200), `/es/no-existe` y `/es/syntropylog/x` (404); copy presente en el HTML
+      servido; paridad de claves en/es comparada por script en `common`, `estudio` y `syntropylog`;
+      variante con WhatsApp y demos cargados (con valores de prueba, sin commitear) que muestra los
+      botones y oculta las demos sin texto; 375 px sin scroll horizontal.
 
 - [x] **Parte 1: el sitio dice una sola cosa** — 2026-08-23. Posicionamiento de observabilidad
       multi-lenguaje con lo único publicado y verificable. Salen el ecosistema de cuatro productos,

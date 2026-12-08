@@ -1,5 +1,11 @@
 {
   "navigation": {
+    "home": "Inicio",
+    "webs": "Webs",
+    "how": "Cómo funciona",
+    "demos": "Demos",
+    "faq": "Preguntas",
+    "libraries": "Librerías",
     "syntropylog": "SyntropyLog",
     "principles": "Cómo lo pensamos",
     "start": "Empezar",
@@ -9,10 +15,11 @@
   },
   "footer": {
     "copyright": "© 2024 SyntropyLog — Código abierto Apache 2.0. Desarrollado por SyntropySoft.",
-    "madeWith": "Hecho con ❤️ para la comunidad Node.js"
+    "madeWith": "Hecho con ❤️ para la comunidad Node.js",
+    "studio": "© 2026 SyntropySoft — webs para comercios y librerías open source. Buenos Aires, Argentina."
   },
   "meta": {
-    "title": "SyntropySoft — el mismo contrato de observabilidad en Node.js, Python y .NET",
-    "description": "Una especificación de logging y correlación, implementada de forma idiomática en Node.js, Python y .NET — con masking declarativo de PII y un camino de logging que nunca tira."
+    "title": "SyntropySoft — webs para comercios, armadas desde tu Instagram",
+    "description": "Armamos la web de tu comercio a partir de tu Instagram: productos y servicios, pedidos y turnos por WhatsApp, y un asistente de IA que contesta por vos. Dominio a tu nombre."
   }
 }

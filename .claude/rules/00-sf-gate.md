@@ -27,7 +27,10 @@
 
 Landing principal de **syntropysoft.com**, en producción sobre **Vercel**
 (`https://syntropysoft.com/` → 307 a `/en`, verificado). Repo `Syntropysoft/syntropylog-site`,
-**público**. Vende tres productos: SyntroJS, SyntropyLog y Praetorian.
+**público**. Desde 2026-12-08 la home (`/[locale]`) es el **estudio**: vende webs para comercios
+armadas desde su Instagram y presenta la línea de librerías; la landing de **SyntropyLog** vive en
+`/[locale]/syntropylog`. Contacto (WhatsApp) y demos salen de `src/config/contact.ts` y
+`src/config/demos.ts`; vacíos, sus botones no se renderizan.
 
 Next.js **16.3.2** (App Router, Turbopack en dev **y** en build) · React **19.2.8** · TypeScript 5 ·
 Tailwind 4 (vía `@tailwindcss/postcss`) · i18n **casero** (en/es). `package.json` es

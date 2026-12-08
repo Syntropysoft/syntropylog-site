@@ -1,24 +1,16 @@
 import Logo from './ui/Logo';
 import Navigation, { type NavigationItem } from './ui/Navigation';
 import LanguageSwitcher from './ui/LanguageSwitcher';
+import type { NavLink } from '@/config/navigation';
 import type { CommonMessages } from '@/services/messages';
-
-/** Los destinos son datos, no traducciones: solo el rótulo cambia de idioma. */
-const LINKS: { key: string; href: string; external?: boolean }[] = [
-  { key: 'syntropylog', href: '#syntropylog' },
-  { key: 'principles', href: '#principles' },
-  { key: 'start', href: '#start' },
-  { key: 'examples', href: 'https://github.com/Syntropysoft/syntropylog-examples', external: true },
-  { key: 'github', href: 'https://github.com/Syntropysoft/SyntropyLog', external: true },
-];
 
 /**
  * Server Component. Antes era cliente y resolvía los rótulos con `useTranslations`,
  * así que el HTML servido traía `navigation.github` como texto del link — el
  * crawler leía la clave, no la palabra.
  */
-export default function Header({ messages }: { messages: CommonMessages }) {
-  const items: NavigationItem[] = LINKS.map(({ key, href, external }) => ({
+export default function Header({ messages, links }: { messages: CommonMessages; links: NavLink[] }) {
+  const items: NavigationItem[] = links.map(({ key, href, external }) => ({
     label: messages.navigation[key] ?? key,
     href,
     external,
