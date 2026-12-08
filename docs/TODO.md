@@ -111,6 +111,10 @@ algo desmontado.
       servido; paridad de claves en/es comparada por script en `common`, `estudio` y `syntropylog`;
       variante con WhatsApp y demos cargados (con valores de prueba, sin commitear) que muestra los
       botones y oculta las demos sin texto; 375 px sin scroll horizontal.
+- [x] **El estudio le habla a Latinoamérica y España** — 2026-12-08. Textos del estudio en tuteo
+      neutro (sin voseo ni referencias a Argentina; "citas", "enlace", dominio "de tu país o .com") y
+      una pregunta nueva "¿Sirve para mi país?", con su gemela en inglés. La landing de SyntropyLog
+      no se tocó. Verificado: paridad en/es por script y HTML servido de `/es` sin voseo.
 - [x] **Número de WhatsApp cargado** — 2026-12-08. Celular argentino, con el 9 que exige wa.me.
       Verificado en el HTML servido de `/es` y `/en`.
 

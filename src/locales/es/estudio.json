@@ -1,50 +1,102 @@
 {
   "hero": {
-    "eyebrow": "Webs para comercios de Buenos Aires",
+    "eyebrow": "Webs para comercios de Latinoamérica y España",
     "title_lead": "Webs para comercios, ",
-    "title_highlight": "armadas desde tu Instagram",
-    "subtitle": "Tu Instagram ya muestra lo que hacés. Te armamos el sitio donde cae el link de tu bio: tus productos y servicios, pedidos y turnos por WhatsApp, y un asistente que contesta por vos.",
-    "cta_whatsapp": "Escribinos por WhatsApp",
+    "title_highlight": "creadas desde tu Instagram",
+    "subtitle": "Tu Instagram ya muestra lo que haces. Creamos el sitio al que lleva el enlace de tu bio: tus productos y servicios, pedidos y citas por WhatsApp, y un asistente que responde por ti.",
+    "cta_whatsapp": "Escríbenos por WhatsApp",
     "cta_demo": "Ver una demo",
     "cta_how": "Cómo funciona"
   },
   "how": {
     "title": "Cómo funciona",
     "steps": [
-      { "title": "Nos pasás tu Instagram", "body": "Con eso alcanza para empezar. Si ya tenés una web, también la usamos." },
-      { "title": "Ves tu sitio en 72 horas", "body": "Desde que tenemos tu material, en 72 horas te mandamos una vista privada de tu sitio." },
-      { "title": "Lo ajustamos y se publica", "body": "Una ronda de cambios incluida, y tu sitio sale en tu propio dominio." }
+      {
+        "title": "Nos envías tu Instagram",
+        "body": "Con eso basta para empezar. Si ya tienes una web, también la usamos."
+      },
+      {
+        "title": "Ves tu sitio en 72 horas",
+        "body": "Desde que tenemos tu material, en 72 horas te enviamos una vista privada de tu sitio."
+      },
+      {
+        "title": "Lo ajustamos y se publica",
+        "body": "Una ronda de cambios incluida, y tu sitio sale en tu propio dominio."
+      }
     ]
   },
   "includes": {
     "title": "Qué incluye",
-    "subtitle": "Todo lo que hace falta para que el link de tu bio venda, sin que tengas que aprender nada técnico.",
+    "subtitle": "Todo lo que necesita el enlace de tu bio para vender, sin que tengas que aprender nada técnico.",
     "items": [
-      { "title": "Tu sitio, desde tu Instagram", "body": "Tus productos, servicios y fotos, ordenados en una página que se ve bien en el celular." },
-      { "title": "Dominio a tu nombre", "body": "El .com.ar se registra a tu nombre: es tuyo, no nuestro." },
-      { "title": "Pedidos y turnos por WhatsApp", "body": "Carrito de productos y botón de turno que llegan a tu WhatsApp con el mensaje ya armado." },
-      { "title": "Asistente de IA en tu WhatsApp", "body": "Configuramos el asistente de Meta de tu WhatsApp Business con tus datos, y te mostramos qué le falta para responder bien." },
-      { "title": "Tu ficha de Google", "body": "Ajustamos tu perfil de Google para que tu web, tus horarios y tu contacto aparezcan bien." },
-      { "title": "Hosting y mantenimiento", "body": "Nos ocupamos de que el sitio esté en línea y de actualizar tus datos cuando cambian." }
+      {
+        "title": "Tu sitio, desde tu Instagram",
+        "body": "Tus productos, servicios y fotos, ordenados en una página que se ve bien en el teléfono."
+      },
+      {
+        "title": "Dominio a tu nombre",
+        "body": "Tu dominio (.com, .es, .mx, .com.ar…) se registra a tu nombre: es tuyo, no nuestro."
+      },
+      {
+        "title": "Pedidos y citas por WhatsApp",
+        "body": "Carrito de productos y botón de cita que llegan a tu WhatsApp con el mensaje ya escrito."
+      },
+      {
+        "title": "Asistente de IA en tu WhatsApp",
+        "body": "Configuramos el asistente de Meta de tu WhatsApp Business con tus datos, y te mostramos qué le falta para responder bien."
+      },
+      {
+        "title": "Tu perfil de Google",
+        "body": "Ajustamos tu perfil de empresa en Google para que tu web, tus horarios y tu contacto aparezcan bien."
+      },
+      {
+        "title": "Alojamiento y mantenimiento",
+        "body": "Nos ocupamos de que el sitio esté en línea y de actualizar tus datos cuando cambian."
+      }
     ]
   },
   "demos": {
     "title": "Demos",
-    "subtitle": "Comercios ficticios armados con el mismo sistema. Así se vería el tuyo.",
+    "subtitle": "Comercios ficticios creados con el mismo sistema. Así se vería el tuyo.",
     "cta": "Ver la demo",
     "items": {
-      "estetica": { "name": "Centro de estética", "description": "Servicios con turno, productos con carrito y lo último de su Instagram." }
+      "estetica": {
+        "name": "Centro de estética",
+        "description": "Servicios con cita, productos con carrito y lo último de su Instagram."
+      }
     }
   },
   "faq": {
     "title": "Preguntas frecuentes",
     "items": [
-      { "q": "¿Necesito tener una web?", "a": "No. Si solo tenés Instagram, partimos de ahí. Si ya tenés una web, también la podemos usar como base." },
-      { "q": "¿El dominio es mío?", "a": "Sí. Se registra a tu nombre en NIC Argentina, y si algún día te vas, te lo llevás." },
-      { "q": "¿Cuánto cuesta?", "a": "Es un abono mensual. Escribinos y te pasamos el precio junto con una muestra de tu sitio." },
-      { "q": "¿Puedo pedir cambios?", "a": "Antes de publicar hay una ronda de cambios incluida. Después, actualizar tus datos (precios, horarios, productos) es parte del mantenimiento." },
-      { "q": "¿El asistente de IA tiene un costo aparte?", "a": "El asistente de WhatsApp es de Meta y funciona en tu propia cuenta: si tiene algún costo, lo cobra Meta directamente, sin pasar por nosotros." },
-      { "q": "¿Cómo nos comunicamos?", "a": "Por mensajes de WhatsApp. Sin llamadas ni reuniones." }
+      {
+        "q": "¿Necesito tener una web?",
+        "a": "No. Si solo tienes Instagram, partimos de ahí. Si ya tienes una web, también podemos usarla como base."
+      },
+      {
+        "q": "¿Sirve para mi país?",
+        "a": "Sí. Trabajamos con comercios de Latinoamérica y España: todo se hace en línea y por mensajes."
+      },
+      {
+        "q": "¿El dominio es mío?",
+        "a": "Sí. Se registra a tu nombre, en el registro de tu país o como .com, y si algún día te vas, te lo llevas."
+      },
+      {
+        "q": "¿Cuánto cuesta?",
+        "a": "Es una cuota mensual. Escríbenos y te enviamos el precio junto con una muestra de tu sitio."
+      },
+      {
+        "q": "¿Puedo pedir cambios?",
+        "a": "Antes de publicar hay una ronda de cambios incluida. Después, actualizar tus datos (precios, horarios, productos) es parte del mantenimiento."
+      },
+      {
+        "q": "¿El asistente de IA se paga aparte?",
+        "a": "El asistente de WhatsApp es de Meta y funciona en tu propia cuenta: si tiene algún cargo, lo cobra Meta directamente, sin pasar por nosotros."
+      },
+      {
+        "q": "¿Cómo nos comunicamos?",
+        "a": "Por mensajes de WhatsApp. Sin llamadas ni reuniones."
+      }
     ]
   },
   "libraries": {
@@ -52,15 +104,15 @@
     "subtitle": "Además de webs, hacemos librerías open source para desarrolladores.",
     "syntropylog": {
       "name": "SyntropyLog",
-      "description": "El mismo contrato de observabilidad en Node.js, Python y .NET: masking declarativo de PII, contexto que sobrevive al async y un camino de logging que nunca tira.",
+      "description": "El mismo contrato de observabilidad en Node.js, Python y .NET: enmascaramiento declarativo de datos personales, contexto que sobrevive al código asíncrono y un logging que nunca lanza errores.",
       "cta": "Conocer SyntropyLog"
     },
     "github_cta": "Ver en GitHub"
   },
   "contact": {
-    "title": "¿Lo armamos para tu comercio?",
-    "body": "Mandanos el link de tu Instagram por WhatsApp y te respondemos con una muestra de tu sitio.",
-    "cta": "Escribinos por WhatsApp",
+    "title": "¿Lo creamos para tu comercio?",
+    "body": "Envíanos el enlace de tu Instagram por WhatsApp y te respondemos con una muestra de tu sitio.",
+    "cta": "Escríbenos por WhatsApp",
     "whatsapp_message": "Hola, quiero una web para mi comercio. Mi Instagram es: "
   }
 }
