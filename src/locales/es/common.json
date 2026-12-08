@@ -1,29 +1,25 @@
 {
   "navigation": {
+    "home": "Inicio",
+    "webs": "Webs",
+    "how": "Cómo funciona",
+    "demos": "Demos",
+    "faq": "Preguntas",
+    "libraries": "Librerías",
     "syntropylog": "SyntropyLog",
     "principles": "Cómo lo pensamos",
     "start": "Empezar",
-    "docs": "Documentación",
     "examples": "Ejemplos",
-    "tools": "Herramientas",
     "github": "GitHub",
     "npm": "NPM"
   },
-  "buttons": {
-    "getStarted": "Comenzar",
-    "viewDocs": "Ver Documentación",
-    "starOnGithub": "⭐ Dar Star en GitHub",
-    "installNpm": "npm install syntropylog",
-    "tryExamples": "Probar Ejemplos",
-    "joinCommunity": "Unirse a la Comunidad",
-    "exploreEcosystem": "Explorar Ecosistema"
-  },
   "footer": {
     "copyright": "© 2024 SyntropyLog — Código abierto Apache 2.0. Desarrollado por SyntropySoft.",
-    "madeWith": "Hecho con ❤️ para la comunidad Node.js"
+    "madeWith": "Hecho con ❤️ para la comunidad Node.js",
+    "studio": "© 2026 SyntropySoft — webs para comercios y librerías open source."
   },
   "meta": {
-    "title": "SyntropySoft — el mismo contrato de observabilidad en Node.js, Python y .NET",
-    "description": "Una especificación de logging y correlación, implementada de forma idiomática en Node.js, Python y .NET — con masking declarativo de PII y un camino de logging que nunca tira."
+    "title": "SyntropySoft — webs para comercios, creadas desde tu Instagram",
+    "description": "Creamos la web de tu comercio a partir de tu Instagram: productos y servicios, pedidos y citas por WhatsApp, y un asistente de IA que responde por ti. Dominio a tu nombre."
   }
 }

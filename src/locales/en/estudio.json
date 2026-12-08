@@ -1,0 +1,118 @@
+{
+  "hero": {
+    "eyebrow": "Websites for local businesses in Latin America and Spain",
+    "title_lead": "Websites for local businesses, ",
+    "title_highlight": "built from your Instagram",
+    "subtitle": "Your Instagram already shows what you do. We build the site your bio link points to: your products and services, orders and bookings through WhatsApp, and an assistant that answers for you.",
+    "cta_whatsapp": "Message us on WhatsApp",
+    "cta_demo": "See a demo",
+    "cta_how": "How it works"
+  },
+  "how": {
+    "title": "How it works",
+    "steps": [
+      {
+        "title": "Send us your Instagram",
+        "body": "That's enough to get started. If you already have a website, we use it too."
+      },
+      {
+        "title": "See your site in 72 hours",
+        "body": "Once we have your material, within 72 hours we send you a private preview of your site."
+      },
+      {
+        "title": "We adjust it and it goes live",
+        "body": "One round of changes included, and your site goes live on your own domain."
+      }
+    ]
+  },
+  "includes": {
+    "title": "What's included",
+    "subtitle": "Everything your bio link needs to sell, without you having to learn anything technical.",
+    "items": [
+      {
+        "title": "Your site, from your Instagram",
+        "body": "Your products, services and photos, organized in a page that looks good on a phone."
+      },
+      {
+        "title": "Domain in your name",
+        "body": "Your domain (.com, .es, .mx, .com.ar…) is registered in your name: it's yours, not ours."
+      },
+      {
+        "title": "Orders and bookings through WhatsApp",
+        "body": "A product cart and a booking button that reach your WhatsApp with the message already written."
+      },
+      {
+        "title": "AI assistant on your WhatsApp",
+        "body": "We set up Meta's assistant on your WhatsApp Business with your data, and show you what it still needs to answer well."
+      },
+      {
+        "title": "Your Google profile",
+        "body": "We adjust your Google business profile so your website, hours and contact show up correctly."
+      },
+      {
+        "title": "Hosting and maintenance",
+        "body": "We keep the site online and update your data when it changes."
+      }
+    ]
+  },
+  "demos": {
+    "title": "Demos",
+    "subtitle": "Fictional businesses built with the same system. This is how yours would look.",
+    "cta": "See the demo",
+    "items": {
+      "estetica": {
+        "name": "Beauty clinic",
+        "description": "Services with booking, products with a cart, and the latest from its Instagram."
+      }
+    }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Do I need to have a website?",
+        "a": "No. If you only have Instagram, we start from there. If you already have a website, we can use it as a base too."
+      },
+      {
+        "q": "Does it work in my country?",
+        "a": "Yes. We work with businesses across Latin America and Spain: everything happens online and through messages."
+      },
+      {
+        "q": "Is the domain mine?",
+        "a": "Yes. It's registered in your name, with your country's registry or as a .com, and if you ever leave, you take it with you."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "It's a monthly fee. Message us and we'll send you the price together with a preview of your site."
+      },
+      {
+        "q": "Can I ask for changes?",
+        "a": "There's one round of changes included before going live. After that, updating your data (prices, hours, products) is part of the maintenance."
+      },
+      {
+        "q": "Does the AI assistant cost extra?",
+        "a": "The WhatsApp assistant belongs to Meta and runs on your own account: if it has any cost, Meta charges it directly, not through us."
+      },
+      {
+        "q": "How do we communicate?",
+        "a": "Through WhatsApp messages. No calls or meetings."
+      }
+    ]
+  },
+  "libraries": {
+    "title": "Libraries for software teams",
+    "subtitle": "Besides websites, we build open-source libraries for developers.",
+    "syntropylog": {
+      "name": "SyntropyLog",
+      "description": "The same observability contract in Node.js, Python and .NET: declarative PII masking, context that survives async, and a logging path that never throws.",
+      "cta": "Explore SyntropyLog"
+    },
+    "github_cta": "See on GitHub"
+  },
+  "contact": {
+    "title": "Shall we build it for your business?",
+    "body": "Send us your Instagram link on WhatsApp and we'll reply with a preview of your site.",
+    "cta": "Message us on WhatsApp",
+    "whatsapp_message": "Hi, I'd like a website for my business. My Instagram is: "
+  }
+}

@@ -35,6 +35,7 @@ export interface MatrixMessages {
   notes_dotnet: string;
   notes_java: string;
   version_java: string;
+  docs_note: string;
 }
 
 export interface PrinciplesMessages {
@@ -61,7 +62,14 @@ export interface SupportMessages {
   items: { title: string; body: string; cta: string }[];
 }
 
-export interface HomeMessages {
+export interface MetaMessages {
+  title: string;
+  description: string;
+}
+
+/** Textos de /[locale]/syntropylog (antes eran la home). */
+export interface SyntropyLogMessages {
+  meta: MetaMessages;
   hero: HeroMessages;
   problem: ProblemMessages;
   matrix: MatrixMessages;
@@ -73,8 +81,37 @@ export interface HomeMessages {
 
 export interface CommonMessages {
   navigation: Record<string, string>;
-  footer: { copyright: string; madeWith: string };
-  meta: { title: string; description: string };
+  footer: { copyright: string; madeWith: string; studio: string };
+  meta: MetaMessages;
+}
+
+/** Textos de la home: el estudio (webs para comercios + librerías). */
+export interface EstudioMessages {
+  hero: {
+    eyebrow: string;
+    title_lead: string;
+    title_highlight: string;
+    subtitle: string;
+    cta_whatsapp: string;
+    cta_demo: string;
+    cta_how: string;
+  };
+  how: { title: string; steps: { title: string; body: string }[] };
+  includes: { title: string; subtitle: string; items: { title: string; body: string }[] };
+  demos: {
+    title: string;
+    subtitle: string;
+    cta: string;
+    items: Record<string, { name: string; description: string }>;
+  };
+  faq: { title: string; items: { q: string; a: string }[] };
+  libraries: {
+    title: string;
+    subtitle: string;
+    syntropylog: { name: string; description: string; cta: string };
+    github_cta: string;
+  };
+  contact: { title: string; body: string; cta: string; whatsapp_message: string };
 }
 
 /**
@@ -82,10 +119,17 @@ export interface CommonMessages {
  * servimos cae al default en vez de reventar el render — aunque hoy el router ya
  * devuelve 404 antes de llegar acá (`dynamicParams = false`).
  */
-export async function getHomeMessages(locale: string): Promise<HomeMessages> {
+export async function getSyntropyLogMessages(locale: string): Promise<SyntropyLogMessages> {
   const safe: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
-  const messages = await import(`../locales/${safe}/home.json`);
-  return messages.default as HomeMessages;
+  const messages = await import(`../locales/${safe}/syntropylog.json`);
+  return messages.default as SyntropyLogMessages;
+}
+
+/** Los textos de la home del estudio, con el mismo guard de locale. */
+export async function getEstudioMessages(locale: string): Promise<EstudioMessages> {
+  const safe: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  const messages = await import(`../locales/${safe}/estudio.json`);
+  return messages.default as EstudioMessages;
 }
 
 /** Los textos compartidos por header y footer, también resueltos en el servidor. */

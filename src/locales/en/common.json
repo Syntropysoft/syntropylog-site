@@ -1,29 +1,25 @@
 {
   "navigation": {
+    "home": "Home",
+    "webs": "Websites",
+    "how": "How it works",
+    "demos": "Demos",
+    "faq": "FAQ",
+    "libraries": "Libraries",
     "syntropylog": "SyntropyLog",
     "principles": "How we think",
     "start": "Get started",
-    "docs": "Documentation",
     "examples": "Examples",
-    "tools": "Tools",
     "github": "GitHub",
     "npm": "NPM"
   },
-  "buttons": {
-    "getStarted": "Get Started",
-    "viewDocs": "View Documentation",
-    "starOnGithub": "⭐ Star on GitHub",
-    "installNpm": "npm install syntropylog",
-    "tryExamples": "Try Examples",
-    "joinCommunity": "Join Community",
-    "exploreEcosystem": "Explore Ecosystem"
-  },
   "footer": {
     "copyright": "© 2024 SyntropyLog — Open source Apache 2.0. Built by SyntropySoft.",
-    "madeWith": "Made with ❤️ for the Node.js community"
+    "madeWith": "Made with ❤️ for the Node.js community",
+    "studio": "© 2026 SyntropySoft — websites for local businesses and open-source libraries."
   },
   "meta": {
-    "title": "SyntropySoft — the same observability contract in Node.js, Python and .NET",
-    "description": "One specification for logging and correlation, implemented idiomatically in Node.js, Python and .NET — with declarative PII masking and a logging path that never throws."
+    "title": "SyntropySoft — websites for local businesses, built from your Instagram",
+    "description": "We build your business website from your Instagram: products and services, orders and bookings through WhatsApp, and an AI assistant that answers for you. Domain in your name."
   }
 }

@@ -31,8 +31,6 @@ algo desmontado.
 
 ### SEO / indexabilidad
 - [ ] **Twitter card.** Falta; Open Graph ya está.
-- [ ] **`robots.ts` y `sitemap.ts`.** No existen. Desde el arreglo del catch-all esas URLs dan 404
-      correcto, que es mejor que devolver la home — pero siguen faltando.
 
 ### Calidad
 - [ ] **No hay tests.** Ni runner ni un solo archivo. El gate es `pnpm lint` + `pnpm build`.
@@ -56,6 +54,22 @@ algo desmontado.
 - [ ] **Confirmar en el log de build de Vercel que usa pnpm.** Con `packageManager` pinneado debería,
       pero conviene verlo una vez.
 
+### Documentación
+- [ ] **`syntropysoft.github.io/syntropylog-doc` sigue publicada y no se va a mantener.** Se le quitó
+      el link del sitio (nav y footer), pero **eso no la despublica**: el repo `syntropylog-doc` es
+      público, GitHub Pages la sirve, y el buscador la tiene indexada. Último push 2026-03-15; no
+      menciona Python, .NET, slpy ni sl4n — documenta la etapa Node-only contra un paquete que hoy va
+      por 2.1.0. Una doc huérfana y equivocada hace más daño que una linkeada: alguien la encuentra
+      buscando, sigue instrucciones viejas y concluye que el producto está roto.
+      Opciones: apagar GitHub Pages (404 limpio) · reemplazarla por una sola página que diga que está
+      obsoleta y apunte a los README y a `llms.txt` (captura el tráfico de búsqueda y lo redirige) ·
+      archivar el repo. La segunda es la mejor para reputación.
+- [x] **Dónde vive la documentación: en los README** — 2026-08-23. Verificado que los tres registries
+      los publican enteros: PyPI 37.201 caracteres, NuGet 31.216, npm 18.744. La matriz de lenguajes
+      ya linkea a esas páginas, así que **es** el índice de documentación; se agregó una línea bajo la
+      tabla diciéndolo. Si algún día vuelve un sitio de docs propio, esa línea es lo que se
+      reemplaza.
+
 ### Contenido nuevo (Partes 2 y 3)
 - [ ] **Maquetas conceptuales** de login/dashboard (syntroAuth) y del depósito de logs + libro de
       actas. No funcionales, y **rotuladas como maquetas de forma visible**: un senior que clickea un
@@ -63,6 +77,15 @@ algo desmontado.
 - [ ] **Demo hosteada del ejemplo 22.** 9 servicios + Kafka + Redis + collector .NET AOT. No va en
       Vercel; Railway es el camino probado. Riesgos sin resolver: costo con Kafka permanente, reset
       de estado entre visitantes, y abuso del botón "Place order".
+
+### Estudio (home de webs para comercios)
+- [ ] **Publicar las demos.** `src/config/demos.ts` está vacío hasta que el kit (comercios ficticios)
+      esté en internet; con la lista vacía, la sección "Demos" y su botón no aparecen.
+- [ ] **El spinner de 2,5 s (`LoadingProvider`).** Cada visita espera 2,5 s mirando "Loading
+      SyntropySoft..." aunque la página ya cargó. Para dueños de comercio que llegan desde el celular,
+      es tiempo que se pierde antes de ver la oferta. Decidir si se saca.
+- [ ] **`<html lang>` en `/es`** (bug de arriba) pesa más ahora: el público principal de la home es
+      hispanohablante.
 
 ### Contenido
 - [ ] **El sitio no tiene ningún canal de contacto.** El footer mostraba el mail personal del
@@ -77,6 +100,23 @@ algo desmontado.
 ---
 
 ## Hecho
+
+- [x] **La home pasa a ser el estudio** — 2026-12-08. `/[locale]` vende webs para comercios armadas
+      desde su Instagram (cómo funciona, qué incluye, demos, preguntas, contacto por WhatsApp) y
+      presenta la línea de librerías. Sin precio público: se pasa por mensaje. La landing de
+      SyntropyLog se mudó intacta a `/[locale]/syntropylog`, con su metadata y canonical propios.
+      Contacto y demos salen de `src/config/`, no del JSX. Entran `sitemap.xml` y `robots.txt`.
+      Verificado contra `pnpm build && pnpm start`: status de `/`, `/es`, `/en`, `/es/syntropylog`,
+      `/en/syntropylog` (200), `/es/no-existe` y `/es/syntropylog/x` (404); copy presente en el HTML
+      servido; paridad de claves en/es comparada por script en `common`, `estudio` y `syntropylog`;
+      variante con WhatsApp y demos cargados (con valores de prueba, sin commitear) que muestra los
+      botones y oculta las demos sin texto; 375 px sin scroll horizontal.
+- [x] **El estudio le habla a Latinoamérica y España** — 2026-12-08. Textos del estudio en tuteo
+      neutro (sin voseo ni referencias a Argentina; "citas", "enlace", dominio "de tu país o .com") y
+      una pregunta nueva "¿Sirve para mi país?", con su gemela en inglés. La landing de SyntropyLog
+      no se tocó. Verificado: paridad en/es por script y HTML servido de `/es` sin voseo.
+- [x] **Número de WhatsApp cargado** — 2026-12-08. Celular argentino, con el 9 que exige wa.me.
+      Verificado en el HTML servido de `/es` y `/en`.
 
 - [x] **Parte 1: el sitio dice una sola cosa** — 2026-08-23. Posicionamiento de observabilidad
       multi-lenguaje con lo único publicado y verificable. Salen el ecosistema de cuatro productos,
