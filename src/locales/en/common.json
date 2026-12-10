@@ -3,7 +3,7 @@
     "home": "Home",
     "webs": "Websites",
     "how": "How it works",
-    "demos": "Demos",
+    "demos": "The demo",
     "faq": "FAQ",
     "libraries": "Libraries",
     "syntropylog": "SyntropyLog",
@@ -21,5 +21,12 @@
   "meta": {
     "title": "SyntropySoft — websites for local businesses, built from your Instagram",
     "description": "We build your business website from your Instagram: products and services, orders and bookings through WhatsApp, and an AI assistant that answers for you. Domain in your name."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "nav": "Main",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "language": "Language"
   }
 }

@@ -8,14 +8,16 @@ import Includes from '@/components/sections/estudio/Includes';
 import Libraries from '@/components/sections/estudio/Libraries';
 import StudioHero from '@/components/sections/estudio/StudioHero';
 import { whatsappHref } from '@/config/contact';
-import { DEMOS } from '@/config/demos';
+import { DEMOS, demosConTexto } from '@/config/demos';
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/config/locales';
 import { studioLinks } from '@/config/navigation';
 import { getCommonMessages, getEstudioMessages } from '@/services/messages';
 
 /**
- * Home del estudio: webs para comercios (clientes y demos) y, abajo, las
- * librerías. Server Component: todo el copy llega resuelto en el HTML servido.
+ * Home del estudio: la vitrina. Arriba, la demo real del kit al lado de la
+ * promesa; después cómo se llega de un Instagram a esa web, qué incluye, las
+ * preguntas y el WhatsApp; al pie, las librerías.
+ * Server Component: todo el copy llega resuelto en el HTML servido.
  * La landing de SyntropyLog vive en /[locale]/syntropylog.
  */
 export default async function HomePage({
@@ -28,21 +30,21 @@ export default async function HomePage({
   const [messages, common] = await Promise.all([getEstudioMessages(safe), getCommonMessages(safe)]);
 
   const whatsapp = whatsappHref(messages.contact.whatsapp_message);
-  const hasDemos = DEMOS.some((demo) => messages.demos.items[demo.key]);
+  const demos = demosConTexto(DEMOS, messages.demos.items);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-950 via-sky-900 to-sky-950 text-white">
-      <Header messages={common} links={studioLinks(safe, hasDemos)} />
-      <main className="pt-20">
-        <StudioHero messages={messages.hero} whatsapp={whatsapp} hasDemos={hasDemos} />
+    <>
+      <Header messages={common} links={studioLinks(safe, demos.length > 0)} locale={safe} tono="claro" />
+      <main id="contenido" className="pt-[4.25rem]">
+        <StudioHero messages={messages.hero} whatsapp={whatsapp} demo={demos[0] ?? null} />
         <HowItWorks messages={messages.how} />
         <Includes messages={messages.includes} />
-        <Demos messages={messages.demos} demos={DEMOS} />
+        <Demos messages={messages.demos} demos={demos} />
         <Faq messages={messages.faq} />
         <Contact messages={messages.contact} whatsapp={whatsapp} />
         <Libraries messages={messages.libraries} locale={safe} />
       </main>
       <Footer messages={common} variant="studio" />
-    </div>
+    </>
   );
 }

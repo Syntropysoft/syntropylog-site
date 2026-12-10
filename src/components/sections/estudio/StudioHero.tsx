@@ -1,57 +1,49 @@
+import { BOTON_PRINCIPAL, ENLACE } from '@/components/ui/estilos';
+import type { Demo } from '@/config/demos';
 import type { EstudioMessages } from '@/services/messages';
 
-const PRIMARY =
-  'inline-flex items-center justify-center rounded-full px-8 py-4 text-lg font-medium text-white bg-sky-500 hover:bg-sky-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300';
-const SECONDARY =
-  'inline-flex items-center justify-center rounded-full px-8 py-4 text-lg font-medium text-white bg-slate-700 hover:bg-slate-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300';
+import Vitrina from './Vitrina';
+
+type DemoConTexto = Demo & { name: string; description: string };
 
 /**
  * Server Component: el titular es lo primero que lee el crawler.
- * Los botones dependen de la config: sin número de WhatsApp o sin demos, ese
- * botón no se renderiza, y "Cómo funciona" queda como principal.
+ *
+ * La prueba va al lado de la promesa: si hay una demo publicada, su captura ocupa
+ * la mitad del hero (abajo, en el celular). Sin número de WhatsApp o sin demo, ese
+ * botón no se renderiza, en vez de publicar un link roto.
  */
 export default function StudioHero({
   messages,
   whatsapp,
-  hasDemos,
+  demo,
 }: {
   messages: EstudioMessages['hero'];
   whatsapp: string | null;
-  hasDemos: boolean;
+  demo: DemoConTexto | null;
 }) {
-  const ctas = [
-    whatsapp ? { href: whatsapp, label: messages.cta_whatsapp, external: true } : null,
-    hasDemos ? { href: '#demos', label: messages.cta_demo, external: false } : null,
-    { href: '#como-funciona', label: messages.cta_how, external: false },
-  ].filter((c) => c !== null);
-
   return (
-    <section className="relative py-20 md:py-32 text-center hero-spotlight-gradient">
-      <div className="relative z-10 container mx-auto px-6">
-        <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">{messages.eyebrow}</p>
-        <h1 className="mt-4 text-4xl md:text-6xl font-black text-white leading-tight tracking-tight">
-          {messages.title_lead}
-          <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
-            {messages.title_highlight}
-          </span>
+    <section className="container mx-auto grid items-center gap-12 px-5 pb-16 pt-10 md:grid-cols-[1.1fr_0.9fr] md:px-6 md:pb-24 md:pt-16">
+      <div>
+        <h1 className="font-titulos text-[2.5rem] leading-[1.04] tracking-tight md:text-6xl">
+          {messages.title_lead} <em className="text-petroleo">{messages.title_accent}</em>
         </h1>
-
-        <p className="mt-6 text-lg md:text-xl max-w-3xl mx-auto text-slate-300">{messages.subtitle}</p>
-
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          {ctas.map((cta, index) => (
-            <a
-              key={cta.href}
-              href={cta.href}
-              target={cta.external ? '_blank' : undefined}
-              rel={cta.external ? 'noopener noreferrer' : undefined}
-              className={index === 0 ? PRIMARY : SECONDARY}
-            >
-              {cta.label}
+        <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-tinta-suave">{messages.subtitle}</p>
+        <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-7">
+          {whatsapp ? (
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={BOTON_PRINCIPAL}>
+              {messages.cta_whatsapp}
             </a>
-          ))}
+          ) : null}
+          {demo ? (
+            <a href={demo.href} target="_blank" rel="noopener noreferrer" className={ENLACE}>
+              {messages.cta_demo}
+            </a>
+          ) : null}
         </div>
       </div>
+
+      {demo ? <Vitrina demo={demo} alt={messages.demo_alt.replace('{name}', demo.name)} /> : null}
     </section>
   );
 }

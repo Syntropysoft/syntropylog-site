@@ -1,3 +1,4 @@
+import { LINKEDIN_URL } from '@/config/contact';
 import type { CommonMessages } from '@/services/messages';
 
 type Variant = 'studio' | 'syntropylog';
@@ -10,43 +11,33 @@ const LINKS: Record<Variant, { key: string; href: string }[]> = {
   ],
 };
 
-const LINKEDIN = 'https://www.linkedin.com/in/gabriel-alejandro-gomez-652a5111/';
+const ENLACE =
+  'inline-flex min-h-11 items-center text-sm text-slate-200 underline decoration-ambar/60 underline-offset-4 transition-colors hover:text-white';
 
 /** Server Component: mismo motivo que el header — los rótulos van resueltos. */
 export default function Footer({ messages, variant }: { messages: CommonMessages; variant: Variant }) {
   const studio = variant === 'studio';
-  return (
-    <footer className="bg-slate-950 border-t border-sky-600/30 py-12">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-center md:text-left">
-            <p className="text-sm text-sky-300">{studio ? messages.footer.studio : messages.footer.copyright}</p>
-            {studio ? null : <p className="mt-1 text-xs text-sky-400">{messages.footer.madeWith}</p>}
-            <a
-              href={LINKEDIN}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-block text-xs text-sky-400 transition-colors hover:text-sky-300"
-            >
-              LinkedIn
-            </a>
-          </div>
+  const enlaces = [{ key: 'linkedin', href: LINKEDIN_URL, label: 'LinkedIn' }].concat(
+    LINKS[variant].map(({ key, href }) => ({ key, href, label: messages.navigation[key] ?? key })),
+  );
 
-          <ul className="flex space-x-6">
-            {LINKS[variant].map(({ key, href }) => (
-              <li key={key}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-sky-300 transition-colors hover:text-blue-400"
-                >
-                  {messages.navigation[key] ?? key}
-                </a>
-              </li>
-            ))}
-          </ul>
+  return (
+    <footer className="oscuro bg-petroleo-hondo py-10 text-slate-200">
+      <div className="container mx-auto flex flex-col gap-4 px-5 md:flex-row md:items-center md:justify-between md:px-6">
+        <div>
+          <p className="text-sm">{studio ? messages.footer.studio : messages.footer.copyright}</p>
+          {studio ? null : <p className="mt-1 text-xs text-slate-300">{messages.footer.madeWith}</p>}
         </div>
+
+        <ul className="flex gap-6">
+          {enlaces.map(({ key, href, label }) => (
+            <li key={key}>
+              <a href={href} target="_blank" rel="noopener noreferrer" className={ENLACE}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

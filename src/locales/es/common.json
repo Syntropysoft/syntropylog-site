@@ -3,7 +3,7 @@
     "home": "Inicio",
     "webs": "Webs",
     "how": "Cómo funciona",
-    "demos": "Demos",
+    "demos": "La demo",
     "faq": "Preguntas",
     "libraries": "Librerías",
     "syntropylog": "SyntropyLog",
@@ -21,5 +21,12 @@
   "meta": {
     "title": "SyntropySoft — webs para comercios, creadas desde tu Instagram",
     "description": "Creamos la web de tu comercio a partir de tu Instagram: productos y servicios, pedidos y citas por WhatsApp, y un asistente de IA que responde por ti. Dominio a tu nombre."
+  },
+  "a11y": {
+    "skip": "Saltar al contenido",
+    "nav": "Principal",
+    "menu_open": "Abrir el menú",
+    "menu_close": "Cerrar el menú",
+    "language": "Idioma"
   }
 }

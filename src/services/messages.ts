@@ -83,20 +83,22 @@ export interface CommonMessages {
   navigation: Record<string, string>;
   footer: { copyright: string; madeWith: string; studio: string };
   meta: MetaMessages;
+  /** Nombres accesibles: van en el idioma de la página, no en inglés fijo. */
+  a11y: { skip: string; nav: string; menu_open: string; menu_close: string; language: string };
 }
 
 /** Textos de la home: el estudio (webs para comercios + librerías). */
 export interface EstudioMessages {
   hero: {
-    eyebrow: string;
     title_lead: string;
-    title_highlight: string;
+    title_accent: string;
     subtitle: string;
     cta_whatsapp: string;
     cta_demo: string;
-    cta_how: string;
+    /** Con `{name}`: el nombre de la demo que muestra la captura. */
+    demo_alt: string;
   };
-  how: { title: string; steps: { title: string; body: string }[] };
+  how: { title: string; steps: { when: string; title: string; body: string }[] };
   includes: { title: string; subtitle: string; items: { title: string; body: string }[] };
   demos: {
     title: string;

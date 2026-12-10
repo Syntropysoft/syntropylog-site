@@ -1,25 +1,27 @@
 {
   "hero": {
-    "eyebrow": "Webs para comercios de Latinoamérica y España",
-    "title_lead": "Webs para comercios, ",
-    "title_highlight": "creadas desde tu Instagram",
-    "subtitle": "Tu Instagram ya muestra lo que haces. Creamos el sitio al que lleva el enlace de tu bio: tus productos y servicios, pedidos y citas por WhatsApp, y un asistente que responde por ti.",
-    "cta_whatsapp": "Escríbenos por WhatsApp",
-    "cta_demo": "Ver una demo",
-    "cta_how": "Cómo funciona"
+    "title_lead": "Tu Instagram ya es tu vitrina.",
+    "title_accent": "Nosotros le sumamos la tienda.",
+    "subtitle": "En 72 horas, una web con tus productos y servicios, pedidos y citas por WhatsApp, y tu propio dominio. La demo es real: ábrela y pruébala.",
+    "cta_whatsapp": "Pide la tuya por WhatsApp",
+    "cta_demo": "Abrir la demo",
+    "demo_alt": "La demo «{name}» en un celular: su portada, con el botón para pedir cita por WhatsApp."
   },
   "how": {
-    "title": "Cómo funciona",
+    "title": "De tu Instagram a tu web",
     "steps": [
       {
+        "when": "Hoy",
         "title": "Nos envías tu Instagram",
         "body": "Con eso basta para empezar. Si ya tienes una web, también la usamos."
       },
       {
-        "title": "Ves tu sitio en 72 horas",
+        "when": "En 72 horas",
+        "title": "Ves tu sitio",
         "body": "Desde que tenemos tu material, en 72 horas te enviamos una vista privada de tu sitio."
       },
       {
+        "when": "Con tu visto bueno",
         "title": "Lo ajustamos y se publica",
         "body": "Una ronda de cambios incluida, y tu sitio sale en tu propio dominio."
       }
@@ -27,7 +29,7 @@
   },
   "includes": {
     "title": "Qué incluye",
-    "subtitle": "Todo lo que necesita el enlace de tu bio para vender, sin que tengas que aprender nada técnico.",
+    "subtitle": "Lo que entra en la cuota mensual.",
     "items": [
       {
         "title": "Tu sitio, desde tu Instagram",
@@ -100,8 +102,8 @@
     ]
   },
   "libraries": {
-    "title": "Librerías para equipos de software",
-    "subtitle": "Además de webs, hacemos librerías open source para desarrolladores.",
+    "title": "También hacemos software para equipos",
+    "subtitle": "Librerías open source de observabilidad, publicadas en npm, PyPI y NuGet.",
     "syntropylog": {
       "name": "SyntropyLog",
       "description": "El mismo contrato de observabilidad en Node.js, Python y .NET: enmascaramiento declarativo de datos personales, contexto que sobrevive al código asíncrono y un logging que nunca lanza errores.",

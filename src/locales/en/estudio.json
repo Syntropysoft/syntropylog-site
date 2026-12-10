@@ -1,25 +1,27 @@
 {
   "hero": {
-    "eyebrow": "Websites for local businesses in Latin America and Spain",
-    "title_lead": "Websites for local businesses, ",
-    "title_highlight": "built from your Instagram",
-    "subtitle": "Your Instagram already shows what you do. We build the site your bio link points to: your products and services, orders and bookings through WhatsApp, and an assistant that answers for you.",
-    "cta_whatsapp": "Message us on WhatsApp",
-    "cta_demo": "See a demo",
-    "cta_how": "How it works"
+    "title_lead": "Your Instagram is already your shop window.",
+    "title_accent": "We add the shop.",
+    "subtitle": "In 72 hours, a website with your products and services, orders and bookings through WhatsApp, and your own domain. The demo is real: open it and try it.",
+    "cta_whatsapp": "Get yours on WhatsApp",
+    "cta_demo": "Open the demo",
+    "demo_alt": "The “{name}” demo on a phone: its front page, with the button to book through WhatsApp."
   },
   "how": {
-    "title": "How it works",
+    "title": "From your Instagram to your website",
     "steps": [
       {
+        "when": "Today",
         "title": "Send us your Instagram",
         "body": "That's enough to get started. If you already have a website, we use it too."
       },
       {
-        "title": "See your site in 72 hours",
+        "when": "In 72 hours",
+        "title": "See your site",
         "body": "Once we have your material, within 72 hours we send you a private preview of your site."
       },
       {
+        "when": "Once you approve",
         "title": "We adjust it and it goes live",
         "body": "One round of changes included, and your site goes live on your own domain."
       }
@@ -27,7 +29,7 @@
   },
   "includes": {
     "title": "What's included",
-    "subtitle": "Everything your bio link needs to sell, without you having to learn anything technical.",
+    "subtitle": "What the monthly fee covers.",
     "items": [
       {
         "title": "Your site, from your Instagram",
@@ -100,8 +102,8 @@
     ]
   },
   "libraries": {
-    "title": "Libraries for software teams",
-    "subtitle": "Besides websites, we build open-source libraries for developers.",
+    "title": "We also build software for teams",
+    "subtitle": "Open-source observability libraries, published on npm, PyPI and NuGet.",
     "syntropylog": {
       "name": "SyntropyLog",
       "description": "The same observability contract in Node.js, Python and .NET: declarative PII masking, context that survives async, and a logging path that never throws.",

@@ -13,17 +13,10 @@ Fuente de verdad del estado del sitio. Lo que no está acá, no está pendiente.
 
 ## Bugs abiertos
 
-### [ ] `<html lang>` siempre dice `en`, también en `/es`
-Está fijo en `src/app/layout.tsx`; el layout de `[locale]` pone el `lang` en un `<div>` interno, que
-no lo reemplaza. Lo leen el lector de pantalla y el crawler.
-
-*Camino:* que el segmento `[locale]` sea dueño del `<html>`. Implica reacomodar el layout raíz,
-porque `src/app/page.tsx` (el redirect) también necesita uno.
-
-### [ ] `useLoading`: el `setTimeout` no se limpia
-En `src/hooks/useLoading.ts`, cuando `document.readyState === 'complete'` el efecto no devuelve
-cleanup y el `setTimeout` queda vivo. Si el componente se desmonta antes, hay un `setState` sobre
-algo desmontado.
+### [ ] El 404 sale sin `lang` y en inglés
+Desde que `[locale]` es dueño del `<html>` (rama `feat/vitrina`), no hay layout raíz común y Next
+usa su 404 por defecto: `<html>` sin `lang` y «This page could not be found». Status correcto (404).
+*Camino posible (sin verificar):* un `not-found` propio por idioma o el 404 global de Next.
 
 ---
 
@@ -37,10 +30,8 @@ algo desmontado.
       Decidir el runner (Vitest + Testing Library es lo natural acá) y arrancar por lo que más
       duele: paridad de claves `en`/`es`, y `negotiateLocale` que ya es una función pura y se testea
       sola.
-- [ ] **Sin auditoría de accesibilidad.** Sospechosos conocidos sin medir: contraste de los textos
-      `slate-400/500` sobre el gradiente oscuro, y el menú móvil con teclado.
-- [ ] **Sin línea base de performance.** Tres familias tipográficas cargadas (Geist, Geist Mono,
-      Inter): verificar que las tres se usen.
+- [ ] **`/syntropylog` sin rediseñar** (paso 6 del plan de la vitrina): su botón principal es blanco
+      sobre `sky-500` (2,71:1, pide 4,5:1), vosea («Empezá») y conserva tarjetas iguales.
 
 ### Infraestructura
 - [ ] **Vulnerabilidades del toolchain de build.** `pnpm audit` reporta 23 (8 moderate, 15 high) al
@@ -79,13 +70,16 @@ algo desmontado.
       de estado entre visitantes, y abuso del botón "Place order".
 
 ### Estudio (home de webs para comercios)
-- [ ] **Publicar las demos.** `src/config/demos.ts` está vacío hasta que el kit (comercios ficticios)
-      esté en internet; con la lista vacía, la sección "Demos" y su botón no aparecen.
-- [ ] **El spinner de 2,5 s (`LoadingProvider`).** Cada visita espera 2,5 s mirando "Loading
-      SyntropySoft..." aunque la página ya cargó. Para dueños de comercio que llegan desde el celular,
-      es tiempo que se pierde antes de ver la oferta. Decidir si se saca.
-- [ ] **`<html lang>` en `/es`** (bug de arriba) pesa más ahora: el público principal de la home es
-      hispanohablante.
+- [ ] **«Quién lo hace»**: nombre, LinkedIn y experiencia laboral, sin foto (Gabriel, 2026-12-10).
+      Espera el texto de la experiencia, que escribe Gabriel.
+- [ ] **El precio**: la idea es «sale menos que una cena para cuatro en un restaurante de tu zona». Se
+      charla antes: tiene que ser cierta en el país más barato al que se le habla.
+- [ ] **El faro chico**: una versión simplificada (torre y haz, sin las líneas de log) que se lea a
+      16–32 px. Hoy el header y el favicon usan el faro completo achicado.
+- [ ] **«De tu Instagram a esto»**: el antes (un perfil ficticio) y el después, lado a lado. Falta la
+      captura de un Instagram de ejemplo ficticio.
+- [ ] **La demo vosea y el sitio tutea.** Aceptado hasta que el kit tenga plantilla neutra (ficha 075
+      del repo `integral-kit-negocio`).
 
 ### Contenido
 - [ ] **El sitio no tiene ningún canal de contacto.** El footer mostraba el mail personal del
@@ -101,6 +95,20 @@ algo desmontado.
 
 ## Hecho
 
+- [x] **La home es la vitrina** — 2026-12-10, rama `feat/vitrina`, sin mergear. Sale el spinner de
+      2,5 s (el contenido salía en `opacity: 0` en el HTML servido); `<html lang>` dice el idioma del
+      documento; `<nav>` con nombre, «Saltar al contenido», menú del celular opaco que cierra con
+      Escape y devuelve el foco, nombres accesibles traducidos y `prefers-reduced-motion`. La paleta y
+      las fuentes salen del faro (Newsreader para títulos, Schibsted Grotesk para el cuerpo; salen
+      Inter, Geist y Geist Mono). La demo del kit (`demo.syntropysoft.com`) va en el hero como
+      captura. Tuteo neutro. Favicon de 3,5 KB en lugar del PNG de 691 KB.
+      Verificado sobre `pnpm build && pnpm start`: status de `/` (307), `/es`, `/en`,
+      `/es/syntropylog`, `/en/syntropylog`, `robots.txt`, `sitemap.xml` (200) y `/es/no-existe`,
+      `/fr`, `/xx/yy`, `/es/syntropylog/x` (404); `lang` por idioma en el HTML; copy en el HTML sin
+      JS; paridad en/es por script (rutas y cardinalidades) en `common`, `estudio` y `syntropylog`;
+      a 375 px sin scroll horizontal, contraste sin fallas (el detector da rojo con una prueba
+      plantada), todos los toques ≥ 44 px, un `h1` y títulos en orden; menú recorrido con teclado;
+      LCP 288 ms sobre la captura de la demo (local, una corrida) y CLS 0; fuentes 96 KB.
 - [x] **La home pasa a ser el estudio** — 2026-12-08. `/[locale]` vende webs para comercios armadas
       desde su Instagram (cómo funciona, qué incluye, demos, preguntas, contacto por WhatsApp) y
       presenta la línea de librerías. Sin precio público: se pasa por mensaje. La landing de
