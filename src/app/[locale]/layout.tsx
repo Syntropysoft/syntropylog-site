@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 
+import '../globals.css';
+import { cuerpo, titulos } from '../fonts';
 import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from '@/config/locales';
-
-const inter = Inter({ subsets: ['latin'] });
+import { getCommonMessages } from '@/services/messages';
 
 /**
  * Los únicos segmentos válidos son los locales soportados.
@@ -19,6 +19,12 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
+/** Íconos chicos del faro: el PNG original pesa 691 KB y se mostraba a 16 px. */
+const ICONOS: Metadata['icons'] = {
+  icon: [{ url: '/faro-48.png', type: 'image/png', sizes: '48x48' }],
+  apple: [{ url: '/faro-180.png', sizes: '180x180' }],
+};
+
 /**
  * Título y descripción por idioma. Antes vivían fijos y en español en el layout
  * raíz, así que /en se anunciaba en castellano y las dos rutas competían por el
@@ -31,11 +37,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
-  const { meta } = (await import(`../../locales/${safe}/common.json`)).default;
+  const { meta } = await getCommonMessages(safe);
 
   return {
+    metadataBase: new URL('https://syntropysoft.com'),
     title: meta.title,
     description: meta.description,
+    icons: ICONOS,
     alternates: {
       canonical: `/${safe}`,
       languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),
@@ -51,6 +59,12 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * Layout raíz de cada idioma: es dueño del `<html>`, así que `lang` dice el idioma
+ * del documento servido (antes era `en` fijo también en `/es`). El enlace «Saltar
+ * al contenido» es lo primero que alcanza el teclado; cada página pone
+ * `id="contenido"` en su `<main>`.
+ */
 export default async function LocaleLayout({
   children,
   params,
@@ -59,10 +73,17 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const safe: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  const { a11y } = await getCommonMessages(safe);
 
   return (
-    <div lang={locale} className={inter.className}>
-      {children}
-    </div>
+    <html lang={safe} className={`${titulos.variable} ${cuerpo.variable}`}>
+      <body>
+        <a href="#contenido" className="saltar">
+          {a11y.skip}
+        </a>
+        {children}
+      </body>
+    </html>
   );
 }

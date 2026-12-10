@@ -1,17 +1,23 @@
+import { TITULO_SECCION } from '@/components/ui/estilos';
 import type { EstudioMessages } from '@/services/messages';
 
-/** Server Component: qué entra en el abono. Sin precio: se pasa por mensaje. */
+/**
+ * Server Component: qué entra en la cuota. Una lista con filetes, no seis tarjetas
+ * iguales: se lee de corrido y cada ítem tiene el peso de su título.
+ */
 export default function Includes({ messages }: { messages: EstudioMessages['includes'] }) {
   return (
-    <section id="incluye" className="py-20 bg-slate-900/40 scroll-mt-24">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-white text-center">{messages.title}</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-center text-slate-300">{messages.subtitle}</p>
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <section id="incluye" className="scroll-mt-24 bg-papel-hondo">
+      <div className="container mx-auto grid gap-10 px-5 py-16 md:grid-cols-[0.8fr_2fr] md:px-6 md:py-24">
+        <div>
+          <h2 className={TITULO_SECCION}>{messages.title}</h2>
+          <p className="mt-3 text-tinta-suave">{messages.subtitle}</p>
+        </div>
+        <ul className="grid gap-x-12 md:grid-cols-2">
           {messages.items.map((item) => (
-            <li key={item.title} className="rounded-xl border border-slate-700 bg-slate-800/70 p-6">
-              <h3 className="text-lg font-bold text-white">{item.title}</h3>
-              <p className="mt-2 text-sm text-slate-300">{item.body}</p>
+            <li key={item.title} className="border-t border-linea py-5">
+              <h3 className="font-titulos text-xl">{item.title}</h3>
+              <p className="mt-1.5 text-tinta-suave">{item.body}</p>
             </li>
           ))}
         </ul>

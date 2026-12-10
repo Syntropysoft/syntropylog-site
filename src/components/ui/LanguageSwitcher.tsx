@@ -1,25 +1,21 @@
 'use client';
 
 import { useLanguageSwitcher } from '../../hooks/useLanguageSwitcher';
+import { TONOS, type Tono } from './tonos';
 
-export interface LanguageSwitcherProps {
-  className?: string;
-}
-
-export default function LanguageSwitcher({ className = '' }: LanguageSwitcherProps) {
+/** El nombre accesible llega del servidor, en el idioma de la página (antes, «Select language» fijo). */
+export default function LanguageSwitcher({ label, tono }: { label: string; tono: Tono }) {
   const { changeLanguage, currentLocale } = useLanguageSwitcher();
 
   return (
-    <div className={`flex items-center space-x-4 ${className}`}>
-      <select
-        onChange={(e) => changeLanguage(e.target.value)}
-        className="bg-sky-800/50 border border-sky-600/30 rounded px-3 py-1 text-sm"
-        defaultValue={currentLocale}
-        aria-label="Select language"
-      >
-        <option value="en">English</option>
-        <option value="es">Español</option>
-      </select>
-    </div>
+    <select
+      onChange={(e) => changeLanguage(e.target.value)}
+      className={`min-h-11 rounded px-2 text-sm ${TONOS[tono].selector}`}
+      defaultValue={currentLocale}
+      aria-label={label}
+    >
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
   );
 }

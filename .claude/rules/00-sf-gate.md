@@ -99,13 +99,22 @@ Component y las secciones reciben el texto **por props**. ❌ NEVER reintroducir
 traducciones en el cliente: eso fue exactamente lo que dejó el copy fuera del HTML servido hasta el
 2026-08-23. Si un componente cliente necesita texto, lo recibe por props desde el servidor.
 
-**El borde cliente es chico a propósito**: `LanguageSwitcher`, `MobileMenu`, `Logo`,
-`LoadingProvider`/`LoadingSpinner`. Todo lo demás es servidor. Antes de poner `'use client'` en algo
-que solo renderiza, revisar qué se lleva fuera del HTML.
+**El borde cliente es chico a propósito**: `LanguageSwitcher` y `MobileMenu`. Todo lo demás es
+servidor. Antes de poner `'use client'` en algo que solo renderiza, revisar qué se lleva fuera del
+HTML. ❌ NEVER volver a poner un spinner o un fundido de entrada sobre la página: el de 2,5 s
+(`LoadingProvider`, borrado el 2026-12-10) dejaba el contenido en `opacity: 0` en el HTML servido,
+así que sin JS no se veía nada y con JS tardaba ≥ 3,5 s; y Chrome tomaba el texto del spinner como
+LCP, un número bueno que mentía.
 
-**`<html lang>` siempre dice `en`.** Está fijo en `src/app/layout.tsx`; el layout de `[locale]` pone
-el `lang` en un `<div>` interno. En `/es` el documento se declara en inglés — lo lee el lector de
-pantalla y lo lee el crawler.
+**No hay layout raíz común: cada `<html>` es de su grupo.** `src/app/[locale]/layout.tsx` es el
+layout raíz de cada idioma y pone `<html lang={locale}>`; `src/app/(raiz)/layout.tsx` es el de la
+redirección de `/`. Si vuelve un `src/app/layout.tsx` con `<html>`, `lang` vuelve a quedar fijo
+(hasta el 2026-12-10, `/es` se declaraba en inglés). Hueco conocido: el 404 por defecto de Next sale
+con `<html>` sin `lang` y en inglés.
+
+**El cromo compartido tiene dos tonos** (`src/components/ui/tonos.ts`): la home es clara (la paleta del
+faro, en `@theme` de `globals.css`) y `/syntropylog` conserva su estética oscura. Header, menú y
+selector reciben `tono`; un color nuevo va al `@theme`, con su contraste medido en el comentario.
 
 **La metadata se genera por locale** en `generateMetadata` de `src/app/[locale]/layout.tsx`:
 `title`, `description`, `canonical`, `alternates.languages` y Open Graph. El layout raíz solo tiene

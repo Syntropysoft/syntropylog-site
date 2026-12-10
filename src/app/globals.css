@@ -1,152 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * La paleta sale del faro: el azul petróleo de la torre y el ámbar del haz, sobre
+ * un fondo papel. Pares de texto medidos (WCAG, 2026-12-10): tinta sobre papel
+ * 14,8:1 · tinta-suave sobre papel 7,4:1 y sobre papel-hondo 6,6:1 · petróleo
+ * sobre papel 8,0:1 · blanco sobre petróleo 8,9:1 · tinta sobre ámbar 9,3:1 ·
+ * papel sobre petróleo-hondo 12,6:1 · ámbar sobre petróleo-hondo 7,9:1.
+ * El ámbar NO va como texto sobre papel (1,6:1): es para marcar (subrayado, haz).
+ */
+@theme {
+  --color-papel: #f6f2ea;
+  --color-papel-hondo: #ece5d8;
+  --color-linea: #d9cfbe;
+  --color-tinta: #1b1f24;
+  --color-tinta-suave: #4a4f55;
+  --color-petroleo: #1d4e6b;
+  --color-petroleo-hondo: #0f2e42;
+  --color-ambar: #f2b84b;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-titulos: var(--font-titulos), Georgia, "Times New Roman", serif;
+  --font-cuerpo: var(--font-cuerpo), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
-  background: linear-gradient(to bottom, #0c4a6e, #0f172a, #0c4a6e);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-cuerpo);
 }
 
-/* Custom CSS for SyntropySoft */
-
-/* Loading Spinner */
-.loading-spinner {
-  display: inline-block;
-  width: 50px;
-  height: 50px;
-  border: 3px solid rgba(14, 165, 233, 0.3);
-  border-radius: 50%;
-  border-top-color: #0ea5e9;
-  animation: spin 1s ease-in-out infinite;
+/* Foco: siempre visible y con contraste contra el fondo en el que está. */
+:focus-visible {
+  outline: 2px solid var(--color-petroleo);
+  outline-offset: 3px;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.oscuro :focus-visible {
+  outline-color: var(--color-ambar);
 }
 
-/* Loading Overlay */
-.loading-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+/* «Saltar al contenido»: invisible hasta que el teclado llega a él. */
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 60;
+  padding: 0.75rem 1rem;
+  background: var(--color-tinta);
+  color: var(--color-papel);
+  border-radius: 6px;
 }
 
-.loading-overlay.fade-out {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+.saltar:focus {
+  top: 1rem;
 }
 
-.loading-text {
-  margin-top: 20px;
-  color: #0ea5e9;
-  font-size: 18px;
-  font-weight: 500;
-  animation: pulse 2s ease-in-out infinite;
+/* Quien pidió menos movimiento no lo recibe: los cambios de estado quedan, el desplazamiento no. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-/* Smooth page transitions */
-.page-transition {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 1s ease-out, transform 1s ease-out;
-  min-height: 100vh;
-  background: linear-gradient(to bottom, #0c4a6e, #0f172a, #0c4a6e);
-}
-
-.page-transition.loaded {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0f172a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #0ea5e9;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
-}
-
-/* Focus styles for accessibility */
-*:focus {
-  outline: 2px solid #0ea5e9;
-  outline-offset: 2px;
-}
-
-/* Smooth animations for interactive elements */
-.interactive {
-  transition: all 0.2s ease-in-out;
-}
-
-.interactive:hover {
-  transform: translateY(-2px);
-}
-
-/* Gradient text effect */
-.gradient-text {
-  background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Card hover effects */
-.card-hover {
-  transition: all 0.3s ease-in-out;
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.1), 0 10px 10px -5px rgba(14, 165, 233, 0.04);
-}
-
-/* Foco radial del hero. Vivía en un <style jsx global> dentro de Hero.tsx, que
-   obligaba a que Hero fuera Client Component — y con eso su titular no llegaba
-   al HTML servido. */
+/* Foco radial del hero de /syntropylog. Vivía en un <style jsx global> dentro de
+   Hero.tsx, que obligaba a que Hero fuera Client Component — y con eso su titular
+   no llegaba al HTML servido. */
 .hero-spotlight-gradient {
   background: radial-gradient(
     ellipse 80% 50% at 50% -20%,

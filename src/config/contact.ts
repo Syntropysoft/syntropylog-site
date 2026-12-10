@@ -15,3 +15,6 @@ export function whatsappHref(text: string, number: string | null = WHATSAPP_NUMB
   if (!number || !WHATSAPP_FORMAT.test(number)) return null;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
+
+/** El perfil profesional de quien hace el estudio: el pie y «Quién lo hace» lo enlazan. */
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/gabriel-alejandro-gomez-652a5111/';

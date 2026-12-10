@@ -14,7 +14,7 @@ export function studioLinks(locale: Locale, hasDemos: boolean): NavLink[] {
   return [
     { key: 'webs', href: '#incluye' },
     { key: 'how', href: '#como-funciona' },
-    ...(hasDemos ? [{ key: 'demos', href: '#demos' }] : []),
+    ...(hasDemos ? [{ key: 'demos', href: '#demo' }] : []),
     { key: 'faq', href: '#preguntas' },
     { key: 'libraries', href: '#librerias' },
     { key: 'syntropylog', href: `/${locale}/syntropylog` },

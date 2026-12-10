@@ -60,9 +60,9 @@ export default async function SyntropyLogPage({
   ]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-950 via-sky-900 to-sky-950 text-white">
-      <Header messages={common} links={syntropyLogLinks(safe)} />
-      <main className="pt-20">
+    <div className="oscuro min-h-screen bg-gradient-to-b from-sky-950 via-sky-900 to-sky-950 text-white">
+      <Header messages={common} links={syntropyLogLinks(safe)} locale={safe} tono="oscuro" />
+      <main id="contenido" className="pt-20">
         <Hero messages={messages.hero} />
         <Problem messages={messages.problem} />
         <LanguageMatrix messages={messages.matrix} />
