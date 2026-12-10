@@ -70,8 +70,6 @@ usa su 404 por defecto: `<html>` sin `lang` y «This page could not be found». 
       de estado entre visitantes, y abuso del botón "Place order".
 
 ### Estudio (home de webs para comercios)
-- [ ] **«Quién lo hace»**: nombre, LinkedIn y experiencia laboral, sin foto (Gabriel, 2026-12-10).
-      Espera el texto de la experiencia, que escribe Gabriel.
 - [ ] **El precio**: la idea es «sale menos que una cena para cuatro en un restaurante de tu zona». Se
       charla antes: tiene que ser cierta en el país más barato al que se le habla.
 - [ ] **El faro chico**: una versión simplificada (torre y haz, sin las líneas de log) que se lea a
@@ -95,6 +93,9 @@ usa su 404 por defecto: `<html>` sin `lang` y «This page could not be found». 
 
 ## Hecho
 
+- [x] **«Quién está detrás»** — 2026-12-10. Nombre, cargo, experiencia en entornos bancarios
+      (genérica: sin empleadores ni clientes por nombre, decisión de Gabriel), enlace al perfil
+      laboral y tres beneficios para el comercio que sólo dicen lo que ya incluye el servicio. Sin foto.
 - [x] **La home es la vitrina** — 2026-12-10, rama `feat/vitrina`, sin mergear. Sale el spinner de
       2,5 s (el contenido salía en `opacity: 0` en el HTML servido); `<html lang>` dice el idioma del
       documento; `<nav>` con nombre, «Saltar al contenido», menú del celular opaco que cierra con
