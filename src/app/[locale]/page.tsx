@@ -6,6 +6,7 @@ import Faq from '@/components/sections/estudio/Faq';
 import HowItWorks from '@/components/sections/estudio/HowItWorks';
 import Includes from '@/components/sections/estudio/Includes';
 import Libraries from '@/components/sections/estudio/Libraries';
+import QuienLoHace from '@/components/sections/estudio/QuienLoHace';
 import StudioHero from '@/components/sections/estudio/StudioHero';
 import { whatsappHref } from '@/config/contact';
 import { DEMOS, demosConTexto } from '@/config/demos';
@@ -40,6 +41,7 @@ export default async function HomePage({
         <HowItWorks messages={messages.how} />
         <Includes messages={messages.includes} />
         <Demos messages={messages.demos} demos={demos} />
+        <QuienLoHace messages={messages.quien} />
         <Faq messages={messages.faq} />
         <Contact messages={messages.contact} whatsapp={whatsapp} />
         <Libraries messages={messages.libraries} locale={safe} />

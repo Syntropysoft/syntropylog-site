@@ -106,6 +106,15 @@ export interface EstudioMessages {
     cta: string;
     items: Record<string, { name: string; description: string }>;
   };
+  quien: {
+    title: string;
+    name: string;
+    role: string;
+    lines: string[];
+    promise_title: string;
+    promise: { title: string; body: string }[];
+    linkedin_cta: string;
+  };
   faq: { title: string; items: { q: string; a: string }[] };
   libraries: {
     title: string;

@@ -68,6 +68,31 @@
       }
     }
   },
+  "quien": {
+    "title": "Who's behind it",
+    "name": "Gabriel Alejandro Gómez",
+    "role": "Software architect",
+    "lines": [
+      "Over 20 years building systems in banking environments, where nothing can go down and every figure has to add up.",
+      "Now works full-time on SyntropySoft."
+    ],
+    "promise_title": "That same rigor, applied to your business",
+    "promise": [
+      {
+        "title": "We simplify how you operate",
+        "body": "Orders and bookings reach you neatly through WhatsApp, with no spreadsheets and no back-and-forth."
+      },
+      {
+        "title": "We save you time",
+        "body": "When a price or your opening hours change, just tell us and we update it."
+      },
+      {
+        "title": "You stay in control",
+        "body": "The domain is yours, and we take care of the maintenance."
+      }
+    ],
+    "linkedin_cta": "See the professional profile"
+  },
   "faq": {
     "title": "Frequently asked questions",
     "items": [

@@ -68,6 +68,31 @@
       }
     }
   },
+  "quien": {
+    "title": "Quién está detrás",
+    "name": "Gabriel Alejandro Gómez",
+    "role": "Arquitecto de software",
+    "lines": [
+      "Más de 20 años construyendo sistemas en entornos bancarios, donde nada puede caerse y cada dato tiene que cuadrar.",
+      "Hoy se dedica de lleno a SyntropySoft."
+    ],
+    "promise_title": "Ese rigor, puesto en tu comercio",
+    "promise": [
+      {
+        "title": "Simplificamos tu operatoria",
+        "body": "Los pedidos y las citas te llegan ordenados por WhatsApp, sin planillas ni idas y vueltas."
+      },
+      {
+        "title": "Optimizamos tu tiempo",
+        "body": "Cuando cambia un precio o un horario, nos avisas y lo actualizamos nosotros."
+      },
+      {
+        "title": "Tú tienes el control",
+        "body": "El dominio es tuyo, y del mantenimiento nos ocupamos nosotros."
+      }
+    ],
+    "linkedin_cta": "Ver su perfil laboral"
+  },
   "faq": {
     "title": "Preguntas frecuentes",
     "items": [
