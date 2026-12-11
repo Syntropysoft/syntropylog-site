@@ -1,16 +1,14 @@
 import { BOTON_PRINCIPAL, ENLACE } from '@/components/ui/estilos';
-import type { Demo } from '@/config/demos';
+import type { DemoConTexto } from '@/config/demos';
 import type { EstudioMessages } from '@/services/messages';
 
 import Vitrina from './Vitrina';
 
-type DemoConTexto = Demo & { name: string; description: string };
-
 /**
  * Server Component: el titular es lo primero que lee el crawler.
  *
- * La prueba va al lado de la promesa: si hay una demo publicada, su captura ocupa
- * la mitad del hero (abajo, en el celular). Sin número de WhatsApp o sin demo, ese
+ * La prueba va al lado de la promesa: si hay una demo publicada, sus capturas ocupan
+ * la mitad del hero (abajo, hasta pantallas anchas). Sin número de WhatsApp o sin demo, ese
  * botón no se renderiza, en vez de publicar un link roto.
  */
 export default function StudioHero({
@@ -23,7 +21,7 @@ export default function StudioHero({
   demo: DemoConTexto | null;
 }) {
   return (
-    <section className="container mx-auto grid items-center gap-12 px-5 pb-16 pt-10 md:grid-cols-[1.1fr_0.9fr] md:px-6 md:pb-24 md:pt-16">
+    <section className="container mx-auto grid items-center gap-12 px-5 pb-16 pt-10 lg:grid-cols-[1fr_1fr] md:px-6 md:pb-24 md:pt-16">
       <div>
         <h1 className="font-titulos text-[2.5rem] leading-[1.04] tracking-tight md:text-6xl">
           {messages.title_lead} <em className="text-petroleo">{messages.title_accent}</em>
@@ -43,7 +41,7 @@ export default function StudioHero({
         </div>
       </div>
 
-      {demo ? <Vitrina demo={demo} alt={messages.demo_alt.replace('{name}', demo.name)} /> : null}
+      {demo ? <Vitrina demo={demo} /> : null}
     </section>
   );
 }

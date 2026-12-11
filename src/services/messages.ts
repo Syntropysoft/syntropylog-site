@@ -7,6 +7,7 @@
  * reciben su texto por props desde un Server Component.
  */
 
+import type { TextoDeDemo } from '@/config/demos';
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/config/locales';
 
 export interface HeroMessages {
@@ -95,8 +96,6 @@ export interface EstudioMessages {
     subtitle: string;
     cta_whatsapp: string;
     cta_demo: string;
-    /** Con `{name}`: el nombre de la demo que muestra la captura. */
-    demo_alt: string;
   };
   how: { title: string; steps: { when: string; title: string; body: string }[] };
   includes: { title: string; subtitle: string; items: { title: string; body: string }[] };
@@ -104,7 +103,7 @@ export interface EstudioMessages {
     title: string;
     subtitle: string;
     cta: string;
-    items: Record<string, { name: string; description: string }>;
+    items: Record<string, TextoDeDemo>;
   };
   quien: {
     title: string;
