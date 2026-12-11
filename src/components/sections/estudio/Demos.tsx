@@ -1,8 +1,6 @@
 import { ENLACE, TITULO_SECCION } from '@/components/ui/estilos';
-import type { Demo } from '@/config/demos';
+import type { DemoConTexto } from '@/config/demos';
 import type { EstudioMessages } from '@/services/messages';
-
-type DemoConTexto = Demo & { name: string; description: string };
 
 /**
  * Server Component: el listado por rubro. La primera demo ya está en el hero, así
@@ -20,7 +18,7 @@ export default function Demos({ messages, demos }: { messages: EstudioMessages['
         {demos.map((demo) => (
           <li key={demo.key} className="border-t border-linea py-5">
             <h3 className="font-titulos text-xl">{demo.name}</h3>
-            <p className="mt-1.5 text-tinta-suave">{demo.description}</p>
+            <p className="mt-1.5 text-tinta-suave">{demo.capturas[0]?.texto}</p>
             <a href={demo.href} target="_blank" rel="noopener noreferrer" className={`mt-2 ${ENLACE}`}>
               {messages.cta}
             </a>

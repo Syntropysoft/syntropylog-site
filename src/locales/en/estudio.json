@@ -4,8 +4,7 @@
     "title_accent": "We add the shop.",
     "subtitle": "In 72 hours, a website with your products and services, orders and bookings through WhatsApp, and your own domain. The demo is real: open it and try it.",
     "cta_whatsapp": "Get yours on WhatsApp",
-    "cta_demo": "Open the demo",
-    "demo_alt": "The “{name}” demo on a phone: its front page, with the button to book through WhatsApp."
+    "cta_demo": "Open the demo"
   },
   "how": {
     "title": "From your Instagram to your website",
@@ -64,7 +63,16 @@
     "items": {
       "estetica": {
         "name": "Beauty clinic",
-        "description": "Services with booking, products with a cart, and the latest from its Instagram."
+        "capturas": {
+          "productos": {
+            "texto": "Services with booking, products with a cart and the latest from its Instagram. It installs on the phone like an app.",
+            "alt": "The “{name}” demo on a phone: categories as stories, products in two columns and the Cart and Chat bar at the bottom."
+          },
+          "chat": {
+            "texto": "A chat that answers what customers ask, with suggested questions to get started.",
+            "alt": "The “{name}” demo on a phone: the chat open, with suggested questions."
+          }
+        }
       }
     }
   },

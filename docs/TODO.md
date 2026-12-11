@@ -18,6 +18,10 @@ Desde que `[locale]` es dueño del `<html>` (rama `feat/vitrina`), no hay layout
 usa su 404 por defecto: `<html>` sin `lang` y «This page could not be found». Status correcto (404).
 *Camino posible (sin verificar):* un `not-found` propio por idioma o el 404 global de Next.
 
+### [ ] A 768 px el logo se encima con el primer link del menú
+Visto a mano el 2026-12-11 en el navegador, a 768 × 1024 en `/es`: «SyntropySoft» tapa a «Webs».
+El header no cambió en la rama de la vitrina nueva, así que viene de antes. Sin repro automatizado.
+
 ---
 
 ## Gaps
@@ -93,6 +97,20 @@ usa su 404 por defecto: `<html>` sin `lang` y «This page could not be found». 
 
 ## Hecho
 
+- [x] **La vitrina muestra la demo con el diseño nuevo** — 2026-12-11, rama `feat/vitrina-demo-al-dia`.
+      Dos capturas en lugar de una, cada una con su texto (aprobados por Gabriel): los productos
+      (categorías como historias, grilla en dos columnas, «Agregado» y la barra de Carrito y Chat) y
+      el chat abierto con las preguntas sugeridas. La captura entra entera (375 × 812 a 2x): la barra
+      de abajo es parte de lo que se muestra. Sale `hero.demo_alt` y la `description` de la demo: el
+      `alt` y el texto son de cada captura, y el listado de demos usa el de la primera. El hero pasa
+      a dos columnas recién en `lg`; antes, los dos celulares van debajo del texto (lado a lado desde
+      `sm`, uno debajo del otro en el celular). Las capturas salieron de un build local del kit en
+      `main` (51d23c8), porque la demo publicada todavía no tenía la 088: ❌ NEVER mergear antes de
+      que `demo.syntropysoft.com` la sirva. Verificado sobre `pnpm build && pnpm start`: en `/es` y
+      `/en`, las dos imágenes con su `alt` y su epígrafe en el HTML, la primera con prioridad y la
+      segunda diferida, cero claves crudas, `/demos/estetica.jpg` en 404; paridad en/es por script
+      (rutas de claves en `common`, `estudio` y `syntropylog`); a 375, 768 y 1280 px mirado en el
+      navegador, a 375 sin scroll horizontal.
 - [x] **«Quién está detrás»** — 2026-12-10. Nombre, cargo, experiencia en entornos bancarios
       (genérica: sin empleadores ni clientes por nombre, decisión de Gabriel), enlace al perfil
       laboral y tres beneficios para el comercio que sólo dicen lo que ya incluye el servicio. Sin foto.

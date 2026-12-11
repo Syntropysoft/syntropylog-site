@@ -4,8 +4,7 @@
     "title_accent": "Nosotros le sumamos la tienda.",
     "subtitle": "En 72 horas, una web con tus productos y servicios, pedidos y citas por WhatsApp, y tu propio dominio. La demo es real: ábrela y pruébala.",
     "cta_whatsapp": "Pide la tuya por WhatsApp",
-    "cta_demo": "Abrir la demo",
-    "demo_alt": "La demo «{name}» en un celular: su portada, con el botón para pedir cita por WhatsApp."
+    "cta_demo": "Abrir la demo"
   },
   "how": {
     "title": "De tu Instagram a tu web",
@@ -64,7 +63,16 @@
     "items": {
       "estetica": {
         "name": "Centro de estética",
-        "description": "Servicios con cita, productos con carrito y lo último de su Instagram."
+        "capturas": {
+          "productos": {
+            "texto": "Servicios con cita, productos con carrito y lo último de su Instagram. Se instala en el celular como una app.",
+            "alt": "La demo «{name}» en un celular: las categorías como historias, los productos en dos columnas y la barra de Carrito y Chat abajo."
+          },
+          "chat": {
+            "texto": "Un chat que responde lo que preguntan sus clientes, con preguntas sugeridas para arrancar.",
+            "alt": "La demo «{name}» en un celular: el chat abierto, con las preguntas sugeridas."
+          }
+        }
       }
     }
   },
