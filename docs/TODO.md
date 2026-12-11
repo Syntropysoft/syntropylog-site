@@ -104,9 +104,10 @@ El header no cambió en la rama de la vitrina nueva, así que viene de antes. Si
       de abajo es parte de lo que se muestra. Sale `hero.demo_alt` y la `description` de la demo: el
       `alt` y el texto son de cada captura, y el listado de demos usa el de la primera. El hero pasa
       a dos columnas recién en `lg`; antes, los dos celulares van debajo del texto (lado a lado desde
-      `sm`, uno debajo del otro en el celular). Las capturas salieron de un build local del kit en
-      `main` (51d23c8), porque la demo publicada todavía no tenía la 088: ❌ NEVER mergear antes de
-      que `demo.syntropysoft.com` la sirva. Verificado sobre `pnpm build && pnpm start`: en `/es` y
+      `sm`, uno debajo del otro en el celular). Las capturas son de `demo.syntropysoft.com` después
+      del deploy del 2026-12-11 a las 07:07 UTC (el servicio del kit en Railway no tiene repo
+      conectado: un push a `main` del kit no publica la demo, la despliega Gabriel a mano), y
+      coinciden con las de un build local del kit en `main` (51d23c8). Verificado sobre `pnpm build && pnpm start`: en `/es` y
       `/en`, las dos imágenes con su `alt` y su epígrafe en el HTML, la primera con prioridad y la
       segunda diferida, cero claves crudas, `/demos/estetica.jpg` en 404; paridad en/es por script
       (rutas de claves en `common`, `estudio` y `syntropylog`); a 375, 768 y 1280 px mirado en el
