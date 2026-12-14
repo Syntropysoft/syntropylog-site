@@ -97,6 +97,16 @@ El header no cambió en la rama de la vitrina nueva, así que viene de antes. Si
 
 ## Hecho
 
+- [x] **`/ml/callback`, el callback OAuth de la app de Mercado Libre de stockflow** — 2026-12-14, rama
+      `feat/ml-callback`. Mercado Libre pide un `redirect_uri` https y stockflow no tiene dominio
+      público: la ruta contesta un 302 a `STOCKFLOW_ML_CALLBACK_URL` (por defecto
+      `http://localhost:5243/ml/callback`, que el navegador sigue sin túnel) con solo `code`, `state` y
+      `error`. El destino nunca sale de un parámetro; `Cache-Control: no-store` y
+      `Referrer-Policy: no-referrer`; no loguea. Un destino que no es http(s) da 500. Verificado a mano,
+      sin test, contra `pnpm build && pnpm start`: los 302, que `redirect_uri`/`next` en el query se
+      descartan, POST 405 y `/ml` 404. La Redirect URI registrada en el DevCenter tiene que ser
+      `https://syntropysoft.com/ml/callback` (ficha 125 de `integral-kit-negocio`).
+
 - [x] **La vitrina muestra la demo con el diseño nuevo** — 2026-12-11, rama `feat/vitrina-demo-al-dia`.
       Dos capturas en lugar de una, cada una con su texto (aprobados por Gabriel): los productos
       (categorías como historias, grilla en dos columnas, «Agregado» y la barra de Carrito y Chat) y
